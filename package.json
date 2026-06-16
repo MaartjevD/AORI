@@ -20,10 +20,11 @@
     "eslint-plugin-react-refresh": "latest",
     "globals": "latest",
     "tailwindcss": "latest",
-    "typescript-eslint": "latest"
+    "typescript-eslint": "latest",
+    "vite-plugin-pwa": "^1.3.0"
   },
   "name": "aori",
-  "private": "true",
+  "private": true,
   "version": "0.0.0",
   "type": "module"
 }
