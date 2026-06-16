@@ -1,15 +1,43 @@
+import { useState } from 'react'
+import GrowScreen from '../components/GrowScreen'
+
+const initialJourneys = [
+  {
+    id: 'building-confidence',
+    title: 'Building Confidence',
+    subtitle: 'Trust your voice',
+    description: 'Rewiring the belief that your voice matters and your instincts can be trusted.',
+    entries: 3,
+    lastUpdated: '14 Jun 2025',
+  },
+  {
+    id: 'releasing-control',
+    title: 'Releasing Control',
+    subtitle: 'Trust the flow',
+    description: 'Learning to find peace in uncertainty and trust the flow of life.',
+    entries: 1,
+    lastUpdated: '10 Jun 2025',
+  },
+  {
+    id: 'creative-confidence',
+    title: 'Creative Confidence',
+    subtitle: 'Trust your expression',
+    description: 'Making space for playful experiments and small creative rituals.',
+    entries: 2,
+    lastUpdated: '8 Jun 2025',
+  },
+]
+
 export default function Grow() {
+  const [journeys, setJourneys] = useState(initialJourneys)
+  const [focusJourneyId, setFocusJourneyId] = useState(initialJourneys[0].id)
+
   return (
-    <main className="min-h-screen bg-[#fff0b8] px-6 py-12 text-zinc-950">
-      <section className="mx-auto flex min-h-[calc(100vh-6rem)] max-w-5xl items-center justify-center text-center">
-        <div className="space-y-4">
-          <p className="text-sm font-semibold uppercase tracking-wide text-orange-700">AORI</p>
-          <h1 className="text-4xl font-semibold leading-tight sm:text-6xl">Grow</h1>
-          <p className="mx-auto max-w-xl text-lg leading-8 text-zinc-700">
-            Deze pagina is klaar voor je grow componenten.
-          </p>
-        </div>
-      </section>
-    </main>
+    <GrowScreen
+      journeys={journeys}
+      setJourneys={setJourneys}
+      focusJourneyId={focusJourneyId}
+      onSetFocus={setFocusJourneyId}
+    />
   )
 }
