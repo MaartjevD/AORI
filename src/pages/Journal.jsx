@@ -1,114 +1,175 @@
-import { useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
-import AffirmationsJournal from '../components/journal/AffirmationsJournal'
-import DailyJournal from '../components/journal/DailyJournal'
-import GratitudeJournal from '../components/journal/GratitudeJournal'
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import AffirmationsJournal from "../components/journal/AffirmationsJournal";
+import DailyJournal from "../components/journal/DailyJournal";
+import GratitudeJournal from "../components/journal/GratitudeJournal";
 
 const defaultJournalEntries = [
-  { id: '1', title: 'Learning to Trust Myself', date: '12 May 2025', preview: 'Today I noticed...' },
-  { id: '2', title: 'Feeling More Confident', date: '11 May 2025', preview: 'Something shifted today...' },
-  { id: '3', title: 'My Biggest Realization', date: '10 May 2025', preview: 'I realized that...' },
-]
+  {
+    id: "1",
+    title: "Learning to Trust Myself",
+    date: "12 May 2025",
+    preview: "Today I noticed...",
+  },
+  {
+    id: "2",
+    title: "Feeling More Confident",
+    date: "11 May 2025",
+    preview: "Something shifted today...",
+  },
+  {
+    id: "3",
+    title: "My Biggest Realization",
+    date: "10 May 2025",
+    preview: "I realized that...",
+  },
+];
 
-const journalStorageKey = 'aori-journal-entries'
+const journalStorageKey = "aori-journal-entries";
 
 function getStoredJournalEntries() {
-  const storedEntries = localStorage.getItem(journalStorageKey)
+  const storedEntries = localStorage.getItem(journalStorageKey);
 
-  if (!storedEntries) return defaultJournalEntries
+  if (!storedEntries) return defaultJournalEntries;
 
   try {
-    const parsedEntries = JSON.parse(storedEntries)
+    const parsedEntries = JSON.parse(storedEntries);
 
-    return Array.isArray(parsedEntries) ? parsedEntries : defaultJournalEntries
+    return Array.isArray(parsedEntries) ? parsedEntries : defaultJournalEntries;
   } catch {
-    localStorage.removeItem(journalStorageKey)
-    return defaultJournalEntries
+    localStorage.removeItem(journalStorageKey);
+    return defaultJournalEntries;
   }
 }
 
 const gratitudeEntries = [
   {
-    id: '1',
-    period: 'morning',
-    date: '14 Jun 2026',
-    items: ['The quiet before sunrise', 'My warm cup of tea', 'A kind message from a friend'],
-  },
-  {
-    id: '2',
-    period: 'evening',
-    date: '13 Jun 2026',
+    id: "1",
+    period: "morning",
+    date: "14 Jun 2026",
     items: [
-      'A conversation that changed my perspective',
-      'The feeling of finishing something important',
-      'Laughter shared over nothing',
+      "The quiet before sunrise",
+      "My warm cup of tea",
+      "A kind message from a friend",
     ],
   },
-]
+  {
+    id: "2",
+    period: "evening",
+    date: "13 Jun 2026",
+    items: [
+      "A conversation that changed my perspective",
+      "The feeling of finishing something important",
+      "Laughter shared over nothing",
+    ],
+  },
+  {
+    id: "3",
+    period: "morning",
+    date: "13 Jun 2026",
+    items: [
+      "Fresh air through the window",
+      "A slow breakfast",
+      "The courage to begin again",
+    ],
+  },
+  {
+    id: "4",
+    period: "morning",
+    date: "12 Jun 2026",
+    items: [
+      "Soft morning light",
+      "A clear mind after resting",
+      "Music that made me feel grounded",
+    ],
+  },
+  {
+    id: "5",
+    period: "evening",
+    date: "12 Jun 2026",
+    items: [
+      "Finishing a task I avoided",
+      "A peaceful walk outside",
+      "Feeling proud of a small choice",
+    ],
+  },
+  {
+    id: "6",
+    period: "evening",
+    date: "11 Jun 2026",
+    items: [
+      "A quiet moment before sleep",
+      "Being honest with myself",
+      "A warm meal at the end of the day",
+    ],
+  },
+];
 
 const tabs = [
-  { id: 'daily', label: 'Daily' },
-  { id: 'gratitude', label: 'Gratitude' },
-  { id: 'affirmations', label: 'Affirmations' },
-]
+  { id: "daily", label: "Daily" },
+  { id: "gratitude", label: "Gratitude" },
+  { id: "affirmations", label: "Affirmations" },
+];
 
 export default function Journal() {
-  const [activeTab, setActiveTab] = useState('daily')
-  const [journalEntries, setJournalEntries] = useState(getStoredJournalEntries)
-  const [writing, setWriting] = useState(false)
-  const [draftTitle, setDraftTitle] = useState('')
-  const [draftBody, setDraftBody] = useState('')
-  const [gratitudePeriod, setGratitudePeriod] = useState('morning')
-  const [gratitudeInputs, setGratitudeInputs] = useState(['', '', ''])
+  const [activeTab, setActiveTab] = useState("daily");
+  const [journalEntries, setJournalEntries] = useState(getStoredJournalEntries);
+  const [writing, setWriting] = useState(false);
+  const [draftTitle, setDraftTitle] = useState("");
+  const [draftBody, setDraftBody] = useState("");
+  const [gratitudePeriod, setGratitudePeriod] = useState("morning");
+  const [gratitudeInputs, setGratitudeInputs] = useState(["", "", ""]);
   const [affirmations, setAffirmations] = useState([
-    { id: '1', text: 'I trust myself.' },
-    { id: '2', text: 'I am capable of growth.' },
-    { id: '3', text: 'I become more confident every day.' },
-    { id: '4', text: 'My voice deserves to be heard.' },
-  ])
-  const [newAff, setNewAff] = useState('')
-  const [addingAff, setAddingAff] = useState(false)
+    { id: "1", text: "I trust myself." },
+    { id: "2", text: "I am capable of growth." },
+    { id: "3", text: "I become more confident every day." },
+    { id: "4", text: "My voice deserves to be heard." },
+  ]);
+  const [newAff, setNewAff] = useState("");
+  const [addingAff, setAddingAff] = useState(false);
 
   function saveDraft() {
-    const cleanTitle = draftTitle.trim()
-    const cleanBody = draftBody.trim()
+    const cleanTitle = draftTitle.trim();
+    const cleanBody = draftBody.trim();
 
     if (cleanTitle || cleanBody) {
       const newEntry = {
         id: crypto.randomUUID(),
-        title: cleanTitle || 'Untitled Entry',
-        date: new Intl.DateTimeFormat('en-GB', {
-          day: 'numeric',
-          month: 'long',
-          year: 'numeric',
+        title: cleanTitle || "Untitled Entry",
+        date: new Intl.DateTimeFormat("en-GB", {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
         }).format(new Date()),
-        preview: cleanBody ? `${cleanBody.slice(0, 80)}${cleanBody.length > 80 ? '...' : ''}` : 'No preview yet.',
-      }
+        preview: cleanBody
+          ? `${cleanBody.slice(0, 80)}${cleanBody.length > 80 ? "..." : ""}`
+          : "No preview yet.",
+      };
 
       setJournalEntries((prev) => {
-        const nextEntries = [newEntry, ...prev]
-        localStorage.setItem(journalStorageKey, JSON.stringify(nextEntries))
-        return nextEntries
-      })
+        const nextEntries = [newEntry, ...prev];
+        localStorage.setItem(journalStorageKey, JSON.stringify(nextEntries));
+        return nextEntries;
+      });
     }
 
-    setDraftTitle('')
-    setDraftBody('')
-    setWriting(false)
+    setDraftTitle("");
+    setDraftBody("");
+    setWriting(false);
   }
 
   function saveGratitude() {
-    setGratitudeInputs(['', '', ''])
+    setGratitudeInputs(["", "", ""]);
   }
 
   function saveAffirmation() {
-    const text = newAff.trim()
+    const text = newAff.trim();
 
-    if (!text) return
+    if (!text) return;
 
-    setAffirmations((prev) => [...prev, { id: crypto.randomUUID(), text }])
-    setNewAff('')
-    setAddingAff(false)
+    setAffirmations((prev) => [...prev, { id: crypto.randomUUID(), text }]);
+    setNewAff("");
+    setAddingAff(false);
   }
 
   if (writing) {
@@ -125,7 +186,7 @@ export default function Journal() {
           onSave={saveDraft}
         />
       </main>
-    )
+    );
   }
 
   return (
@@ -139,21 +200,27 @@ export default function Journal() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35 }}
         >
-          <h1 className="font-['Playfair_Display'] text-[38px] font-semibold leading-none">Journal</h1>
-          <p className="mt-2 text-sm leading-6 text-[#9b8175]">Your space for honest reflection</p>
+          <h1 className="font-['Playfair_Display'] text-[38px] font-semibold leading-none">
+            Journal
+          </h1>
+          <p className="mt-2 text-sm leading-6 text-[#9b8175]">
+            Your space for honest reflection
+          </p>
         </motion.div>
       </header>
 
-      <div className="relative z-10 mb-5 grid grid-cols-3 gap-2 rounded-full bg-white/35 p-1.5 backdrop-blur-xl">
+      <div className="relative z-10 mb-5 grid h-12 grid-cols-3 gap-1.5 rounded-full border border-white/70 bg-white/35 p-1.5 shadow-[0_8px_24px_rgba(126,75,48,0.06)] backdrop-blur-xl">
         {tabs.map((tab) => (
           <button
             key={tab.id}
             type="button"
             onClick={() => setActiveTab(tab.id)}
             className={[
-              'h-9 rounded-full text-xs font-semibold transition',
-              activeTab === tab.id ? 'bg-white text-[#dc6840] shadow-sm' : 'text-[#9b8175]',
-            ].join(' ')}
+              "flex h-9 min-w-0 items-center justify-center rounded-full border px-1 text-[11px] font-semibold transition",
+              activeTab === tab.id
+                ? "border-[#F4622A]/35 bg-white text-[#dc6840] shadow-sm"
+                : "border-transparent bg-transparent text-[#8f7b72]",
+            ].join(" ")}
           >
             {tab.label}
           </button>
@@ -164,12 +231,12 @@ export default function Journal() {
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
-            initial={{ opacity: 0, x: 10 }}
-            animate={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
           >
-            {activeTab === 'daily' && (
+            {activeTab === "daily" && (
               <DailyJournal
                 entries={journalEntries}
                 writing={writing}
@@ -181,7 +248,7 @@ export default function Journal() {
                 onSave={saveDraft}
               />
             )}
-            {activeTab === 'gratitude' && (
+            {activeTab === "gratitude" && (
               <GratitudeJournal
                 entries={gratitudeEntries}
                 gratitudePeriod={gratitudePeriod}
@@ -191,7 +258,7 @@ export default function Journal() {
                 onSave={saveGratitude}
               />
             )}
-            {activeTab === 'affirmations' && (
+            {activeTab === "affirmations" && (
               <AffirmationsJournal
                 affirmations={affirmations}
                 setAffirmations={setAffirmations}
@@ -206,5 +273,5 @@ export default function Journal() {
         </AnimatePresence>
       </section>
     </main>
-  )
+  );
 }
