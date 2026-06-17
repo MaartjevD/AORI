@@ -26,6 +26,7 @@ const defaultJournalEntries = [
 ];
 
 const journalStorageKey = "aori-journal-entries";
+const gratitudeStorageKey = "aori-gratitude-entries";
 
 function getStoredJournalEntries() {
   const storedEntries = localStorage.getItem(journalStorageKey);
@@ -42,7 +43,7 @@ function getStoredJournalEntries() {
   }
 }
 
-const gratitudeEntries = [
+const defaultGratitudeEntries = [
   {
     id: "1",
     period: "morning",
@@ -105,6 +106,21 @@ const gratitudeEntries = [
   },
 ];
 
+function getStoredGratitudeEntries() {
+  const storedEntries = localStorage.getItem(gratitudeStorageKey);
+
+  if (!storedEntries) return defaultGratitudeEntries;
+
+  try {
+    const parsedEntries = JSON.parse(storedEntries);
+
+    return Array.isArray(parsedEntries) ? parsedEntries : defaultGratitudeEntries;
+  } catch {
+    localStorage.removeItem(gratitudeStorageKey);
+    return defaultGratitudeEntries;
+  }
+}
+
 const tabs = [
   { id: "daily", label: "Daily" },
   { id: "gratitude", label: "Gratitude" },
@@ -114,6 +130,7 @@ const tabs = [
 export default function Journal() {
   const [activeTab, setActiveTab] = useState("daily");
   const [journalEntries, setJournalEntries] = useState(getStoredJournalEntries);
+  const [gratitudeEntries, setGratitudeEntries] = useState(getStoredGratitudeEntries);
   const [writing, setWriting] = useState(false);
   const [draftTitle, setDraftTitle] = useState("");
   const [draftBody, setDraftBody] = useState("");
@@ -159,6 +176,29 @@ export default function Journal() {
   }
 
   function saveGratitude() {
+    const cleanItems = gratitudeInputs
+      .map((item) => item.trim())
+      .filter((item) => item.length > 0);
+
+    if (cleanItems.length === 0) return;
+
+    const newEntry = {
+      id: crypto.randomUUID(),
+      period: gratitudePeriod,
+      date: new Intl.DateTimeFormat("en-GB", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      }).format(new Date()),
+      items: cleanItems,
+    };
+
+    setGratitudeEntries((prev) => {
+      const nextEntries = [newEntry, ...prev];
+      localStorage.setItem(gratitudeStorageKey, JSON.stringify(nextEntries));
+      return nextEntries;
+    });
+
     setGratitudeInputs(["", "", ""]);
   }
 
