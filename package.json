@@ -10,6 +10,7 @@
     "@vitejs/plugin-react": "latest",
     "framer-motion": "^12.40.0",
     "lucide-react": "^1.18.0",
+    "motion": "^12.40.0",
     "react": "latest",
     "react-dom": "latest",
     "react-router-dom": "^7.17.0",
