@@ -11,7 +11,7 @@ const navItems = [
 
 export default function BottomNav() {
   return (
-    <nav className="absolute inset-x-0 bottom-0 z-10 border-t border-stone-100 bg-[#fffdfb]/95 px-3 pb-4 pt-2 shadow-[0_-12px_28px_rgba(70,45,20,0.04)]">
+    <nav className="z-10 shrink-0 border-t border-stone-100 bg-[#fffdfb]/95 px-3 pb-4 pt-2 shadow-[0_-12px_28px_rgba(70,45,20,0.04)]">
       <ul className="grid grid-cols-5 items-end gap-1">
         {navItems.map(({ label, path, icon: Icon }) => (
           <li key={path}>

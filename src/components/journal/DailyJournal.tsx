@@ -95,7 +95,7 @@ export default function DailyJournal({
       <button
         type="button"
         onClick={() => setWriting(true)}
-        className="flex w-full items-center justify-between rounded-[18px] border border-[#FFFFFF] bg-white/75 px-4 py-4 text-left text-[#4A351D] backdrop-blur transition hover:bg-white/50"
+        className="flex w-full items-center justify-between rounded-[18px] border border-white bg-white/95 px-4 py-4 text-left text-[#4A351D] shadow-[0_12px_26px_rgba(126,75,48,0.08)] transition hover:bg-white"
       >
         <div>
           <h2 className="text-base font-semibold font-['Playfair_Display']">
