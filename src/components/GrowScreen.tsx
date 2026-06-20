@@ -3,6 +3,8 @@ import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Check, CircleDot, Lightbulb, PencilLine, Plus, Sparkle, X } from 'lucide-react'
 
+const orbLogo = new URL('../images/orbLogo.svg', import.meta.url).href
+
 export type JourneyLog = {
   id: string
   date: string
@@ -114,17 +116,15 @@ export default function GrowScreen({
   return (
     <main className="relative min-h-full overflow-hidden bg-[radial-gradient(circle_at_50%_7%,#fffaf0_0%,#fff8ec_22%,#f9e8b5_72%,#efd27c_100%)] px-5 pb-20 pt-6 text-[#20130d]">
       <header className="relative mb-6 flex flex-col items-center text-center">
-        <motion.div
+        <motion.img
+          src={orbLogo}
+          alt=""
           initial={{ opacity: 0, scale: 0.92, y: 8 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="relative mb-4 h-28 w-28"
+          className="mb-4 h-28 w-28 object-contain drop-shadow-[0_18px_35px_rgba(232,104,61,0.18)]"
           aria-hidden="true"
-        >
-          <div className="absolute left-1 top-10 h-5 w-5 rounded-full bg-gradient-to-br from-[#ffe9b4] to-[#dd8540] shadow-[0_8px_18px_rgba(209,117,58,0.28)]" />
-          <div className="absolute right-3 top-3 h-6 w-6 rounded-full bg-gradient-to-br from-[#ffe39b] to-[#f6a142] opacity-70" />
-          <div className="absolute inset-x-4 top-2 h-[88px] w-[88px] rounded-full bg-[radial-gradient(circle_at_35%_30%,#fffbd3_0%,#ffd26e_28%,#ed8d3e_66%,#d94f51_100%)] shadow-[0_18px_40px_rgba(216,99,54,0.28)]" />
-        </motion.div>
+        />
 
         <h1 className="font-['Playfair_Display'] text-[34px] font-semibold leading-none tracking-normal text-[#140b08]">
           Growth Journeys

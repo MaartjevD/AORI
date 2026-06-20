@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import HomeScreen from '../components/HomeScreen'
 import { loadGrowthScores } from '../components/growthScores'
+import { loadUserProfile } from '../components/userProfile'
 
 const journeys = [
   {
@@ -33,6 +34,7 @@ const journeys = [
 export default function Home() {
   const navigate = useNavigate()
   const [scores, setScores] = useState(() => loadGrowthScores())
+  const [profile] = useState(() => loadUserProfile())
 
   function handleNavigate(tab) {
     navigate(tab === 'home' ? '/' : `/${tab}`)
@@ -45,6 +47,7 @@ export default function Home() {
       focusJourneyId="building-confidence"
       scores={scores}
       onScoresChange={setScores}
+      firstName={profile?.firstName}
     />
   )
 }

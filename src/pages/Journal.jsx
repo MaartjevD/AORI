@@ -4,6 +4,8 @@ import AffirmationsJournal from "../components/journal/AffirmationsJournal";
 import DailyJournal from "../components/journal/DailyJournal";
 import GratitudeJournal from "../components/journal/GratitudeJournal";
 
+const orbLogo = new URL("../images/orbLogo.svg", import.meta.url).href;
+
 const defaultJournalEntries = [
   {
     id: "1",
@@ -234,12 +236,18 @@ export default function Journal() {
       <div className="pointer-events-none absolute -left-16 -top-14 h-44 w-44 rounded-full bg-[#fff8d9]/70 blur-3xl" />
       <div className="pointer-events-none absolute -right-20 top-72 h-56 w-56 rounded-full bg-[#ff9f89]/35 blur-3xl" />
 
-      <header className="relative z-10 mb-5">
+      <header className="relative z-10 mb-5 text-center">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35 }}
         >
+          <img
+            src={orbLogo}
+            alt=""
+            className="mx-auto mb-3 h-[108px] w-[108px] object-contain drop-shadow-[0_18px_35px_rgba(232,104,61,0.18)]"
+            aria-hidden="true"
+          />
           <h1 className="font-['Playfair_Display'] text-[38px] font-semibold leading-none">
             Journal
           </h1>

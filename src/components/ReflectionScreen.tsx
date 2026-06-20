@@ -2,6 +2,8 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { motion } from 'motion/react'
 import { Send, Zap } from 'lucide-react'
 
+const orbLogo = new URL('../images/orbLogo.svg', import.meta.url).href
+
 interface Message {
   id: string
   role: 'ai' | 'user'
@@ -51,14 +53,13 @@ function extractResponseText(data: {
 
 function AoriOrb({ size = 110 }: { size?: number }) {
   return (
-    <div
-      className="relative mx-auto rounded-full bg-[radial-gradient(circle_at_35%_28%,#fffbd3_0%,#ffd36e_28%,#f08d47_62%,#da5960_100%)] shadow-[0_18px_44px_rgba(216,99,54,0.26)]"
+    <img
+      src={orbLogo}
+      alt=""
+      className="mx-auto object-contain drop-shadow-[0_18px_35px_rgba(232,104,61,0.18)]"
       style={{ width: size, height: size }}
       aria-hidden="true"
-    >
-      <div className="absolute left-3 top-8 h-5 w-5 rounded-full bg-[#ffe2a4]/80 blur-[1px]" />
-      <div className="absolute right-4 top-4 h-6 w-6 rounded-full bg-[#ffcf72]/55" />
-    </div>
+    />
   )
 }
 
@@ -218,7 +219,7 @@ function MessageItem({ message }: { message: Message }) {
   return (
     <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
       <div className="mb-2 flex items-center gap-2">
-        <span className="h-[18px] w-[18px] rounded-full bg-[radial-gradient(circle_at_35%_30%,#fffbd3_0%,#ffd26e_35%,#f17b44_75%)] shadow-sm" />
+        <img src={orbLogo} alt="" className="h-[18px] w-[18px] object-contain" aria-hidden="true" />
         <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#b86f4f]">
           AORI
         </span>
@@ -265,7 +266,7 @@ function TypingIndicator() {
   return (
     <div>
       <div className="mb-2 flex items-center gap-2">
-        <span className="h-[18px] w-[18px] rounded-full bg-[radial-gradient(circle_at_35%_30%,#fffbd3_0%,#ffd26e_35%,#f17b44_75%)] shadow-sm" />
+        <img src={orbLogo} alt="" className="h-[18px] w-[18px] object-contain" aria-hidden="true" />
         <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#b86f4f]">
           AORI
         </span>

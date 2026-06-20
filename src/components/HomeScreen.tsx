@@ -20,6 +20,7 @@ interface HomeScreenProps {
   focusJourneyId: string;
   scores: Record<Category, number>;
   onScoresChange?: (scores: Record<Category, number>) => void;
+  firstName?: string;
 }
 
 const baselineScores: Record<Category, number> = {
@@ -55,6 +56,7 @@ export default function HomeScreen({
   focusJourneyId,
   scores,
   onScoresChange,
+  firstName = "Maartje",
 }: HomeScreenProps) {
   const activeJourney =
     journeys.find((journey) => journey.id === focusJourneyId) ?? journeys[0];
@@ -82,7 +84,7 @@ export default function HomeScreen({
           Thurdays morning
         </p>
         <h1 className="mt-3 font-['Playfair_Display'] text-[25px] font-semibold leading-none">
-          Goodmorning, Maartje
+          Goodmorning, {firstName}
         </h1>
       </header>
 

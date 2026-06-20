@@ -3,6 +3,8 @@ import { Check, ChevronDown, ChevronUp, Plus, X } from 'lucide-react'
 import GrowthRadar from '../components/GrowthRadar'
 import { loadGrowthScores } from '../components/growthScores'
 
+const orbLogo = new URL('../images/orbLogo.svg', import.meta.url).href
+
 const categoryOrder = [
   'Confidence',
   'Awareness',
@@ -103,6 +105,12 @@ export default function Identity() {
   return (
     <main className="min-h-full overflow-hidden bg-[linear-gradient(160deg,#FFF5EE_0%,#FFE8D6_38%,#F8D9BA_70%,#F3CC95_100%)] px-4 pb-8 pt-7 text-[#251612]">
       <header className="text-center">
+        <img
+          src={orbLogo}
+          alt=""
+          className="mx-auto mb-3 h-[108px] w-[108px] object-contain drop-shadow-[0_18px_35px_rgba(232,104,61,0.18)]"
+          aria-hidden="true"
+        />
         <h1 className="font-['Playfair_Display'] text-[30px] font-semibold leading-none">Identity</h1>
         <p className="mt-1 text-[12px] text-[#a18a7e]">Your evolving self</p>
       </header>
