@@ -1,19 +1,19 @@
 # AORI
 
-AORI is een mobile-first Progressive Web App die gebruikers helpt met reflectie, journaling, persoonlijke groei en het herkennen van patronen. De app combineert een AI reflectie-chat, daily challenges, growth journeys, een journal en een identity profiel.
+AORI is een mobiele-first Progressive Web App voor zelfreflectie, journaling en persoonlijke groei. De app ondersteunt gebruikers met een AI reflectie-chat, dagelijkse challenges, growth journeys, een journal en een identity overzicht. Zo kan de gebruiker onbewuste patronen veranderen en de beste innerlijke versie van zichzelf worden.
 
-## Features
+## Wat deze app bevat
 
-- Eenmalige onboarding met naam, achternaam, geboortedatum en e-mail
-- Home dashboard met active journey, daily challenge, identity preview en journal shortcut
-- Reflect pagina met AORI AI-chat
-- Grow pagina met growth journeys, detailpagina's en eigen journey creation
+- Onboarding met een profiel in de browser
+- Dashboard met actieve journey, challenge en journal shortcuts
+- Reflect pagina met AI-ondersteunde zelfreflectie
+- Grow pagina met growth journeys en eigen focus-opties
 - Journal pagina met Daily, Gratitude en Affirmations
-- Identity pagina met Growth Web radar chart en Identity Vault
+- Identity pagina met growth radar en Identity Vault
 - Lokale opslag via `localStorage`
-- PWA setup met manifest en service worker
+- PWA-ondersteuning met manifest en service worker
 
-## Tech Stack
+## Gebruikte technologieën
 
 - React
 - Vite
@@ -38,7 +38,7 @@ Start de development server:
 npm run dev
 ```
 
-Maak een production build:
+Maak een productieversie:
 
 ```bash
 npm run build
@@ -50,20 +50,29 @@ Controleer linting:
 npm run lint
 ```
 
-## Environment Variables
+## OpenAI setup
 
-Voor de Reflect AI-chat kun je een OpenAI API key toevoegen in `.env.local`.
+Voor de Reflect AI-chat is een OpenAI API-sleutel nodig in `.env.local`.
 
-Gebruik `.env.example` als voorbeeld:
+Gebruik dit voorbeeld:
 
 ```env
 VITE_OPENAI_API_KEY=
 VITE_OPENAI_MODEL=gpt-4.1-mini
 ```
 
-Let op: een key in een Vite frontend is zichtbaar in de browser. Dit is prima voor een prototype, maar voor productie hoort de API call via een backend te lopen.
+Let op: in dit project staat de API-call vanuit de frontend. Dit is acceptabel voor een prototype, maar voor een echte app is een backend veiliger.
 
-## Belangrijke Pagina's
+## AI Reflectie
+
+De Reflect-module gebruikt OpenAI om:
+
+- Verdiepende vragen te stellen
+- Patronen te herkennen
+- Reflecties samen te vatten
+- Groei-inzichten te genereren
+
+## Belangrijke bestanden
 
 - `src/pages/Onboarding.jsx`
 - `src/pages/Home.jsx`
@@ -71,8 +80,6 @@ Let op: een key in een Vite frontend is zichtbaar in de browser. Dit is prima vo
 - `src/pages/Grow.jsx`
 - `src/pages/Journal.jsx`
 - `src/pages/Identity.jsx`
-
-## Belangrijke Componenten
 
 - `src/components/AppLayout.jsx`
 - `src/components/BottomNav.jsx`
@@ -87,9 +94,7 @@ Let op: een key in een Vite frontend is zichtbaar in de browser. Dit is prima vo
 
 ## LocalStorage
 
-De app bewaart prototype-data lokaal in de browser.
-
-Gebruikte keys:
+De app gebruikt lokale opslag voor prototype-data:
 
 - `aori-user-profile`
 - `aori-journal-entries`
@@ -97,10 +102,15 @@ Gebruikte keys:
 - `aori-growth-scores`
 - `aori-identity-vault`
 
-## Documentatie
+## Notitie
 
-Meer uitleg over wat er per pagina is gebouwd en waarom bepaalde technologiekeuzes zijn gemaakt staat in:
+Deze README geeft een korte uitleg over de opbouw van het project en de belangrijkste technische keuzes.
 
-```txt
-DOCUMENTATIE.md
-```
+## Roadmap
+
+- [ ] Backend met gebruikersaccounts
+- [ ] Cloud synchronisatie
+- [ ] Push notificaties
+- [ ] AI memory systeem
+- [ ] Community challenges
+- [ ] Premium abonnement
